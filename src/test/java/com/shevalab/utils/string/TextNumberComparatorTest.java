@@ -67,4 +67,24 @@ public class TextNumberComparatorTest {
         assertTrue(cmp.compare("1", "a") < 0);
         assertTrue(cmp.compare("", "a") < 0);
     }
+
+    @Test
+    public void comparatorIsAntisymmetricAndTransitiveForRepresentativeValues() {
+        TextNumberComparator cmp = new TextNumberComparator();
+        String[] values = {"", "1", "01", "001", "2", "10", "1a", "01a", "a1", "a01", "a2"};
+        for (String x : values) {
+            for (String y : values) {
+                int xy = Integer.signum(cmp.compare(x, y));
+                int yx = Integer.signum(cmp.compare(y, x));
+                assertEquals("antisymmetry failed for " + x + ", " + y, -xy, yx);
+                for (String z : values) {
+                    int yz = Integer.signum(cmp.compare(y, z));
+                    int xz = Integer.signum(cmp.compare(x, z));
+                    if (xy <= 0 && yz <= 0) {
+                        assertTrue("transitivity failed for " + x + ", " + y + ", " + z, xz <= 0);
+                    }
+                }
+            }
+        }
+    }
 }

@@ -3,6 +3,16 @@ package com.shevalab.utils.string;
 import java.util.Comparator;
 import java.util.Objects;
 
+/**
+ * Compares strings by alternating non-digit and ASCII-digit runs.
+ * <p>
+ * Digit runs are compared by numeric value. When numeric values are equal,
+ * the run with fewer leading zeros is ordered first. Non-digit runs are
+ * compared using {@link String#compareTo(String)}. When run types differ at
+ * the same position, digit runs are ordered before non-digit runs.
+ * <p>
+ * Null inputs are not permitted.
+ */
 public class TextNumberComparator implements Comparator<String> {
 
     @Override

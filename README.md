@@ -2,25 +2,18 @@
 
 Utils library for different puropses
 
-TextNumberComparator implements a java Comparator interface and performs string comparison.
-The comparison is different from the regular string comparison that all numerical parts
-of a string are treated as numbers
+`TextNumberComparator` implements `java.util.Comparator<String>` and compares
+numeric parts by value instead of character-by-character.
 
-For example
+Examples:
+- `"file2.txt" < "file10.txt"`
+- `"v1.2.10" > "v1.2.2"`
+- `"010abc" > "2abc"` because `10 > 2`
 
-<code>
-'010abc' > '2abc'
+When numeric values are equal, fewer leading zeros sort first:
+- `"1" < "01" < "001"`
 
-'0005text' > '3text'
-</code>
-
-and
-
-<code>
-'some-string.100' > 'some-string.20'
-</code>
-
-while with pure string comparison it will be different
+Null inputs are rejected.
 
 StatefulSaxHandler represents a handler for java SAX parser that accepts tree of states as element processors.
 Print state, which only prints XML tag information with indent, is an example of the state usage:
