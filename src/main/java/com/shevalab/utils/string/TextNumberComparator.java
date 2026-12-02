@@ -10,11 +10,22 @@ import java.util.Objects;
  * the run with fewer leading zeros is ordered first. Non-digit runs are
  * compared using {@link String#compareTo(String)}. When run types differ at
  * the same position, digit runs are ordered before non-digit runs.
+ * When one string is exhausted and the other is not, the exhausted string sorts first.
  * <p>
  * Null inputs are not permitted.
  */
 public class TextNumberComparator implements Comparator<String> {
 
+    /**
+     * Compares two non-null strings according to this comparator's run-based ordering.
+     *
+     * @param s1 the first string, must not be null
+     * @param s2 the second string, must not be null
+     * @return a negative value if {@code s1} sorts before {@code s2}, zero if
+     *         they compare equal under this comparator, or a positive value if
+     *         {@code s1} sorts after {@code s2}
+     * @throws NullPointerException if either argument is null
+     */
     @Override
     public int compare(String s1, String s2) {
         Objects.requireNonNull(s1, "s1");

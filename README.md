@@ -13,6 +13,15 @@ Examples:
 When numeric values are equal, fewer leading zeros sort first:
 - `"1" < "01" < "001"`
 
+At the same position, a digit run sorts before a non-digit run; an exhausted
+string sorts before a longer one when equal so far (for example,
+`"1.2" < "1.2.1"` and `"a" < "a1"`).
+
+Only ASCII digits `0`-`9` are numeric. Signs (`+`, `-`), decimal points (`.`),
+spaces, and non-ASCII digits such as `٣` are plain text; text runs use
+`String.compareTo` order. Non-ASCII digits are text, so `"1" < "٣"` while
+`"٣" > "a"` in `String` order.
+
 Null inputs are rejected.
 
 StatefulSaxHandler represents a handler for java SAX parser that accepts tree of states as element processors.
