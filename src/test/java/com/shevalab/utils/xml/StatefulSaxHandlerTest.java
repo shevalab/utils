@@ -1,13 +1,14 @@
 
 package com.shevalab.utils.xml;
 
-import java.io.File;
 import java.io.IOException;
+import java.io.StringReader;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 import org.junit.Test;
 import org.xml.sax.Attributes;
+import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
 
@@ -47,7 +48,8 @@ public class StatefulSaxHandlerTest {
             + "      <BundledBy>\n"
             + "        <Revision Id=\"29010705\"/>\n"
             + "      </BundledBy>\n"
-            + "    </Update>"
+            + "    </Update>\n"
+            + "  </Updates>\n"
             + "</OfflineSyncPackage>";
     
     
@@ -144,7 +146,7 @@ public class StatefulSaxHandlerTest {
                 .setAllowMissingChild(true)
                 .setStubSupplier(() -> new PrintingState())
                 .setData(new IndentData());
-        saxParser.parse(new File("/home/vadim/tmp/WSUS-less/1/extracted/package.xml"), new StatefulSaxHandler().setRootParserState(state));
+        saxParser.parse(new InputSource(new StringReader(xmlString)), new StatefulSaxHandler().setRootParserState(state));
     }
 
 }
