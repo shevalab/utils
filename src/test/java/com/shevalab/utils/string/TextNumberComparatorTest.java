@@ -20,4 +20,51 @@ public class TextNumberComparatorTest {
         int compResult = new TextNumberComparator().compare(version1, version2);
         assertEquals(1, compResult);
     }
+
+    @Test
+    public void comparesPlainNumbersNumerically() {
+        TextNumberComparator cmp = new TextNumberComparator();
+        assertTrue(cmp.compare("2", "10") < 0);
+        assertTrue(cmp.compare("10", "2") > 0);
+        assertEquals(0, cmp.compare("42", "42"));
+    }
+
+    @Test
+    public void comparesEmbeddedNumbersNaturally() {
+        TextNumberComparator cmp = new TextNumberComparator();
+        assertTrue(cmp.compare("file2.txt", "file10.txt") < 0);
+        assertTrue(cmp.compare("v1.2.10", "v1.2.2") > 0);
+    }
+
+    @Test
+    public void shorterPrefixSortsBeforeLongerWhenEqualSoFar() {
+        TextNumberComparator cmp = new TextNumberComparator();
+        assertTrue(cmp.compare("1.2", "1.2.1") < 0);
+        assertTrue(cmp.compare("a", "a1") < 0);
+    }
+
+    @Test
+    public void numericEqualityUsesLeadingZeroTiebreaker() {
+        TextNumberComparator cmp = new TextNumberComparator();
+        assertTrue(cmp.compare("1", "01") < 0);
+        assertTrue(cmp.compare("01", "001") < 0);
+        assertEquals(0, cmp.compare("01", "01"));
+    }
+
+    @Test(expected = NullPointerException.class)
+    public void nullLeftIsRejected() {
+        new TextNumberComparator().compare(null, "a");
+    }
+
+    @Test(expected = NullPointerException.class)
+    public void nullRightIsRejected() {
+        new TextNumberComparator().compare("a", null);
+    }
+
+    @Test
+    public void numberVsTextBoundaryIsDefined() {
+        TextNumberComparator cmp = new TextNumberComparator();
+        assertTrue(cmp.compare("1", "a") < 0);
+        assertTrue(cmp.compare("", "a") < 0);
+    }
 }
